@@ -144,13 +144,14 @@ footer nav{justify-content:center;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8r
 <div id="redes" hidden><h2 class="gap">Síguenos</h2><p id="redes-links"></p></div>
 <p class="gap"><a class="btn" href="#consulta">Pide tu primera consulta</a></p></section>
 
-<section data-view="consulta"><h1 class="h1s">Pide tu primera consulta</h1><p>Cuéntanos qué buscas y te contestamos lo antes posible.</p>
+<section data-view="consulta"><h1 class="h1s">Pide tu primera consulta</h1><p>Cuéntanos qué buscas y te contestamos lo antes posible. Al enviar, tu solicitud nos llega directamente.</p>
 <form id="fm" novalidate><label>Nombre<input name="n" required autocomplete="name"></label>
 <label>Teléfono o correo<input name="c" required autocomplete="email" inputmode="email"></label>
 <label>Tu objetivo<select name="o"><option>Bajar de peso</option><option>Ganar músculo y perder grasa</option><option>No lo sé todavía</option></select></label>
 <label>¿Algo más que debamos saber? <span style="font-weight:400;color:var(--mute)">(opcional)</span><textarea name="m" rows="4"></textarea></label>
 <label class="chk"><input type="checkbox" name="p" required><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
 <p class="err" id="fe" role="alert" hidden></p>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button class="btn" type="submit">Enviar solicitud</button></form>
 <div id="ok" class="ok" hidden tabindex="-1"></div></section>
 
@@ -162,6 +163,8 @@ footer nav{justify-content:center;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8r
 <p>Solo los que escribes en el formulario de consulta: nombre, teléfono o correo, tu objetivo y lo que quieras contarnos. La web no usa cookies de seguimiento ni de publicidad.</p>
 <h2>Para qué los usamos</h2>
 <p>Únicamente para contestarte y, si quieres, organizar tu primera valoración. No los vendemos ni los cedemos a nadie, salvo obligación legal.</p>
+<h2>Quién más los trata</h2>
+<p>Para hacernos llegar el formulario por correo usamos FormSubmit (formsubmit.co), que solo recibe tus datos para reenviárnoslos. Nuestro correo es de Gmail (Google).</p>
 <h2>Base legal</h2>
 <p>Tu consentimiento, que das al marcar la casilla del formulario. Puedes retirarlo cuando quieras.</p>
 <h2>Cuánto tiempo los guardamos</h2>
@@ -177,7 +180,8 @@ footer nav{justify-content:center;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8r
 <script>
 /* ===== CONFIGURACIÓN: cambia solo esto ===== */
 var CFG={
-  mail:"",            // correo donde quieres recibir las consultas, p. ej. "nutricrew@gmail.com"
+  mail:"ivanmarquezs00@gmail.com",   // aquí llegan las consultas
+  cc:"jcerratog07@gmail.com",        // copia (si son varios, sepáralos con comas)
   whatsapp:"",        // número con prefijo y sin espacios, p. ej. "34600123456"
   instagram:"",       // usuario sin @, p. ej. "nutricrew"
   tiktok:"",          // usuario sin @
@@ -229,20 +233,29 @@ r.innerHTML='<h2>'+(bj?"Te encaja el plan para bajar de peso":"Te encaja el plan
 '<p>Es una orientación. Tu plan real se decide en la primera valoración.</p><a class="btn" href="'+(bj?"#bajar-peso":"#ganar-musculo")+'">Ver mi plan y su menú</a> <a class="btn o" href="#consulta">Pide tu primera consulta</a>';
 r.scrollIntoView({behavior:"smooth"});r.focus({preventScroll:true})};
 
-/* Formulario */
-document.getElementById("fm").onsubmit=function(e){e.preventDefault();var fm=e.target,fe=document.getElementById("fe"),d=new FormData(fm);
+/* Formulario: se envía con FormSubmit a CFG.mail, con copia a CFG.cc */
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+document.getElementById("fm").onsubmit=function(e){e.preventDefault();var fm=e.target,fe=document.getElementById("fe"),d=new FormData(fm),sb=fm.querySelector("button[type=submit]");
 var falta=[];if(!String(d.get("n")).trim())falta.push("tu nombre");if(!String(d.get("c")).trim())falta.push("un teléfono o correo");
 if(falta.length){fe.textContent="Falta "+falta.join(" y ")+".";fe.hidden=false;return}
 if(!d.get("p")){fe.textContent="Tienes que aceptar la política de privacidad para enviarnos tus datos.";fe.hidden=false;return}
+if(d.get("_honey"))return;
 fe.hidden=true;
 var txt="Hola, quiero pedir mi primera consulta en NutriCrew.\n\nNombre: "+d.get("n")+"\nContacto: "+d.get("c")+"\nObjetivo: "+d.get("o")+(String(d.get("m")).trim()?"\n\n"+d.get("m"):"");
-var bt="";
+var ok=document.getElementById("ok");
+function hecho(){fm.hidden=true;ok.innerHTML='<h2>¡Solicitud enviada!</h2><p>Gracias, '+esc(d.get("n"))+'. Hemos recibido tu mensaje y te contactaremos lo antes posible en <strong>'+esc(d.get("c"))+'</strong>.</p><a class="btn o" href="#inicio">Volver al inicio</a>';ok.hidden=false;ok.focus()}
+function fallo(){sb.disabled=false;sb.textContent="Enviar solicitud";
+var bt='';
 if(CFG.whatsapp)bt+='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(txt)+'">Enviar por WhatsApp</a>';
-if(CFG.mail)bt+='<a class="btn" href="mailto:'+CFG.mail+'?subject='+encodeURIComponent("Primera consulta NutriCrew")+'&body='+encodeURIComponent(txt)+'">Enviar por correo</a>';
+if(CFG.mail)bt+='<a class="btn" href="mailto:'+CFG.mail+(CFG.cc?'?cc='+CFG.cc+'&':'?')+'subject='+encodeURIComponent("Primera consulta NutriCrew")+'&body='+encodeURIComponent(txt)+'">Enviar por correo</a>';
 bt+='<button class="btn o" type="button" id="cp">Copiar mensaje</button>';
-var ok=document.getElementById("ok"),esc=function(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})};
-ok.innerHTML='<h2>¡Casi está!</h2><p>Elige cómo enviarnos tu mensaje. Ya está escrito, solo tienes que darle a enviar.</p><pre>'+esc(txt)+'</pre>'+bt+
-(!CFG.mail&&!CFG.whatsapp?'<p style="margin-top:1rem">Copia el mensaje y envíanoslo por nuestras redes.</p>':'');
+ok.innerHTML='<h2>No se ha podido enviar</h2><p>Ha fallado la conexión. Puedes enviarnos el mensaje tú mismo, ya está escrito:</p><pre>'+esc(txt)+'</pre>'+bt;
 ok.hidden=false;ok.focus();
-document.getElementById("cp").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="¡Copiado!"},function(){b.textContent="Selecciona el texto y cópialo"})}};
+document.getElementById("cp").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="¡Copiado!"},function(){b.textContent="Selecciona el texto y cópialo"})}}
+if(!CFG.mail){fallo();return}
+sb.disabled=true;sb.textContent="Enviando…";ok.hidden=true;
+fetch("https://formsubmit.co/ajax/"+CFG.mail,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+body:JSON.stringify({Nombre:d.get("n"),Contacto:d.get("c"),Objetivo:d.get("o"),Mensaje:String(d.get("m")).trim()||"(sin mensaje)",
+_subject:"Nueva consulta NutriCrew: "+d.get("n"),_cc:CFG.cc,_template:"table",_captcha:"false"})})
+.then(function(r){return r.json()}).then(function(j){if(j&&String(j.success)==="true")hecho();else fallo()}).catch(fallo)};
 </script></body></html>
