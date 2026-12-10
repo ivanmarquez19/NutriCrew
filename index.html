@@ -35,7 +35,7 @@ nav{display:flex;gap:1.2rem}nav a{text-decoration:none;font-weight:600;color:var
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 main{max-width:1050px;margin:auto;padding:1.5rem 1rem 3rem}
 section[data-view]{display:none}section[data-view].on{display:block}
-.hero{padding:2rem 0 1.5rem}.hero p{font-size:1.15rem;color:var(--mute)}
+.hero{padding:2rem 0 .5rem}.hero p.quiz{color:var(--ink);font-size:1rem}.hero p{font-size:1.15rem;color:var(--mute)}
 .goals{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin:1.5rem 0 2.5rem}
 .goal{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;min-height:230px;padding:1.4rem;border-radius:26px;text-decoration:none;color:var(--ink);transition:transform .2s}
 .goal:hover{transform:translateY(-4px)}.goal.b{background:var(--sky-t);border:2px solid var(--sky)}.goal.m{background:var(--or-t);border:2px solid var(--or)}
@@ -69,6 +69,7 @@ footer nav{justify-content:center;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8r
  .bar{flex-wrap:wrap;row-gap:.4rem}
  header nav{order:3;width:100%;overflow-x:auto;gap:1rem;padding:.2rem 0 .3rem;scrollbar-width:none}
  header nav::-webkit-scrollbar{display:none}
+ .btn.s{padding:.75rem 1.2rem;font-size:1rem}
  .goals{grid-template-columns:1fr}.goal{min-height:150px}.logo svg{height:32px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -80,10 +81,9 @@ footer nav{justify-content:center;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8r
 <a class="btn s" href="#consulta">Pide tu consulta</a></div></header>
 <main id="contenido" tabindex="-1">
 <section data-view="inicio" class="on">
-<div class="hero"><h1>Aquí no hacemos milagros: hacemos planes.</h1><p>Los milagros se los dejamos a otros. En NutriCrew tienes un plan de alimentación para bajar de peso y otro para ganar músculo y perder grasa. Elige el tuyo, mira qué comerás y cuánto cuesta antes de empezar.</p></div>
+<div class="hero"><h1>Aquí no hacemos milagros: hacemos planes.</h1><p>Los milagros se los dejamos a otros. En NutriCrew tienes un plan de alimentación para bajar de peso y otro para ganar músculo y perder grasa. Elige el tuyo, mira qué comerás y cuánto cuesta antes de empezar.</p><p class="quiz">¿No lo tienes claro? <a class="btn o" href="#cuestionario">Contesta 5 preguntas</a> y te decimos qué plan te encaja.</p></div>
 <div class="goals"><a class="goal b" href="#bajar-peso"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--sky)" stroke-width="5"/><path d="M28 16v22m-9-9 9 9 9-9" fill="none" stroke="var(--sky)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Quiero bajar de peso</strong><br><span>Plan para llegar a tu peso ideal sin pasar hambre</span></div></a>
 <a class="goal m" href="#ganar-musculo"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 28h40M14 18v20M42 18v20M8 22v12M48 22v12" fill="none" stroke="var(--or)" stroke-width="5" stroke-linecap="round"/></svg><div><strong>Quiero ganar músculo y perder grasa</strong><br><span>Plan para entrenar y cambiar tu composición corporal</span></div></a></div>
-<p>¿No lo tienes claro? <a href="#cuestionario"><strong>Contesta 5 preguntas</strong></a> y te decimos qué plan te encaja.</p>
 <h2 class="gap">Precios claros</h2>
 <div class="row"><div class="box"><h3>Primera valoración</h3><div class="price">40 €</div><p>Hablamos de tu objetivo, tus hábitos y tus medidas. Al terminar sabes qué plan te corresponde y cuánto cuesta.</p></div>
 <div class="box"><h3>Plan con seguimiento</h3><div class="price">desde 55 € <small>al mes</small></div><p>Menús adaptados a tus gustos y revisiones para ajustarlo. El importe final se te dice tras la valoración.</p></div></div>
